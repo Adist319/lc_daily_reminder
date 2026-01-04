@@ -72,8 +72,9 @@ cat > "$PLIST_PATH" << EOF
     <key>StandardErrorPath</key>
     <string>$APP_DIR/logs/leetcode-reminder.log</string>
 
+    <!-- Also run at login/wake to catch missed runs -->
     <key>RunAtLoad</key>
-    <false/>
+    <true/>
 </dict>
 </plist>
 EOF
@@ -85,7 +86,7 @@ launchctl load "$PLIST_PATH"
 echo ""
 echo "Setup complete!"
 echo ""
-echo "Schedule: Daily at 4pm local time (midnight UTC)"
+echo "Schedule: Daily at 4pm local time + on login/wake (catches missed runs)"
 echo "Plist: $PLIST_PATH"
 echo ""
 echo "Commands:"
